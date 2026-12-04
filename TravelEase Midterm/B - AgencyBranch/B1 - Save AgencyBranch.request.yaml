@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/agency-branches/save
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"branchNumber": 3, "name": "East Branch"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', function(){ pm.response.to.have.status(201); });
+      pm.test('Saved successfully', function(){ pm.expect(pm.response.text()).to.include('Saved successfully'); });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8081/api/travelers/all
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      var data = pm.response.json();
+      pm.collectionVariables.set('travelerId1', data[0].id);
+      pm.collectionVariables.set('travelerPassport1', data[0].passportNumber);
+    language: text/javascript
+order: 10000

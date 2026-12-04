@@ -1,7 +1,6 @@
 package com.travel_ease.travel_ease.repository;
 
 import com.travel_ease.travel_ease.entity.TravelAgent;
-import com.travel_ease.travel_ease.entity.TravelInterest;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-plans/cancel-day?travelAgentId={{agentId1}}&date=2099-06-15
+method: PATCH
+queryParams:
+  travelAgentId: "{{agentId1}}"
+  date: 2099-06-15
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Cancelled message', function(){ pm.expect(pm.response.text()).to.include('trip plans cancelled'); });
+    language: text/javascript
+order: 13000

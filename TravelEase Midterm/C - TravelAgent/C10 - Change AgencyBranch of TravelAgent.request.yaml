@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-agents/{{agentId1}}/agency-branch?branchNumber=1
+method: PATCH
+queryParams:
+  branchNumber: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Branch changed', function(){ pm.expect(pm.response.text()).to.include('Agency branch changed successfully'); });
+    language: text/javascript
+order: 10000

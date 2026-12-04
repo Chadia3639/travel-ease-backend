@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-plans/save
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"departureDate": "2099-12-01", "destination": "Paris", "budget": 3000, "traveler": {"id": "{{travelerId1}}"}, "travelAgent": {"id": "{{agentId1}}"}}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 201', function(){ pm.response.to.have.status(201); });
+    language: text/javascript
+order: 11000

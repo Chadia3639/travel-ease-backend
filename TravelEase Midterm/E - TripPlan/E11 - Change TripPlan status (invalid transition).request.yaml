@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-plans/{{tripPlanId1}}/status?status=DRAFTED
+method: PATCH
+queryParams:
+  status: DRAFTED
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 400', function(){ pm.response.to.have.status(400); });
+      pm.test('Cannot change message', function(){ pm.expect(pm.response.text()).to.include('Cannot change status'); });
+    language: text/javascript
+order: 11000

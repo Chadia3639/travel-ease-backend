@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-plans/update/{{tripPlanId1}}
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"departureDate": "2099-12-01", "destination": "Berlin", "budget": 3000, "traveler": {"id": "{{travelerId1}}"}, "travelAgent": {"id": "{{agentId1}}"}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Destination updated', function(){ pm.expect(pm.response.json().destination).to.eql('Berlin'); });
+    language: text/javascript
+order: 6000

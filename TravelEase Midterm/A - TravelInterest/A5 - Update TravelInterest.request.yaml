@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-interests/update/{{interestId1}}
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"name": "Adventure Updated"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Name updated', function(){ pm.expect(pm.response.json().name).to.eql('Adventure Updated'); });
+    language: text/javascript
+order: 5000

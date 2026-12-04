@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-interests/delete/{{interestId2}}
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Deleted message', function(){ pm.expect(pm.response.text()).to.include('deleted successfully'); });
+    language: text/javascript
+order: 6000

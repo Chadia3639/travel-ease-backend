@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-agents/{{agentId1}}/travel-interests/{{interestId1}}
+method: PUT
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Interest added', function(){ pm.expect(pm.response.text()).to.include('Travel interest added'); });
+    language: text/javascript
+order: 8000

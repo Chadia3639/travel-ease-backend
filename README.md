@@ -54,7 +54,7 @@ On Mac/Linux:
 
 Wait until you see `Started TravelEaseApplication` in the console.
 
-The API runs on: `http://localhost:8081/api`
+The API runs on: `http://localhost:9090/api`
 
 ### 3. Test with Postman
 

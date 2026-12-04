@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-expenses/save?tripPlanId=00000000-0000-0000-0000-000000000000
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  tripPlanId: 00000000-0000-0000-0000-000000000000
+body:
+  type: text
+  content: '{"expenseName": "Flight", "note": "one way", "amount": 400}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 400 or 404', function(){ pm.expect([400,404]).to.include(pm.response.code); });
+    language: text/javascript
+order: 2000

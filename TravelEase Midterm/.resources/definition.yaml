@@ -1,0 +1,12 @@
+$kind: collection
+description: ""
+variables:
+  interestId1: ""
+  interestId2: ""
+  branchId1: ""
+  branchId2: ""
+  agentId1: ""
+  travelerId1: ""
+  travelerPassport1: ""
+  tripPlanId1: ""
+  expenseId1: ""

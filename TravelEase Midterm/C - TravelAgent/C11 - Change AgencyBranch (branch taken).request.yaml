@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-agents/{{agentId1}}/agency-branch?branchNumber=1
+method: PATCH
+queryParams:
+  branchNumber: "1"
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 409', function(){ pm.response.to.have.status(409); });
+    language: text/javascript
+order: 11000

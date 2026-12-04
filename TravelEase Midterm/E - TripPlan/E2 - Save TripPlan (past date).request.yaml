@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-plans/save
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"departureDate": "2000-01-01", "destination": "Rome", "budget": 1000, "traveler": {"id": "{{travelerId1}}"}, "travelAgent": {"id": "{{agentId1}}"}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 400', function(){ pm.response.to.have.status(400); });
+      pm.test('Past date message', function(){ pm.expect(pm.response.text()).to.include('cannot be in the past'); });
+    language: text/javascript
+order: 2000

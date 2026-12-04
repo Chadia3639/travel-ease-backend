@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/trip-expenses/save?tripPlanId={{tripPlanId1}}
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  tripPlanId: "{{tripPlanId1}}"
+body:
+  type: text
+  content: '{"expenseName": "Hotel", "note": "3 nights", "amount": 600}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201', function(){ pm.response.to.have.status(201); });
+      pm.test('Saved successfully', function(){ pm.expect(pm.response.text()).to.include('Trip expense saved successfully'); });
+    language: text/javascript
+order: 1000

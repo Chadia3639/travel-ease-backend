@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-interests/00000000-0000-0000-0000-000000000000
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 404', function(){ pm.response.to.have.status(404); });
+      pm.test('Not exist message', function(){ pm.expect(pm.response.text()).to.include('does not exist'); });
+    language: text/javascript
+order: 4000

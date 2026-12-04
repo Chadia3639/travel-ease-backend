@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-interests/{{interestId1}}
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Has id', function(){ pm.expect(pm.response.json()).to.have.property('id'); });
+    language: text/javascript
+order: 3000

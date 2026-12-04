@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-agents/update/{{agentId1}}
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"firstName": "Alice Updated", "lastName": "Smith", "email": "alice@example.com"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      pm.test('Name updated', function(){ pm.expect(pm.response.json().firstName).to.eql('Alice Updated'); });
+    language: text/javascript
+order: 5000

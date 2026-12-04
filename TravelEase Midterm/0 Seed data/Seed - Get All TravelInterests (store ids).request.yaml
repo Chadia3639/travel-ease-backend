@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8081/api/travel-interests/all
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function(){ pm.response.to.have.status(200); });
+      var data = pm.response.json();
+      pm.collectionVariables.set('interestId1', data[0].id);
+      pm.collectionVariables.set('interestId2', data[1].id);
+    language: text/javascript
+order: 3000
