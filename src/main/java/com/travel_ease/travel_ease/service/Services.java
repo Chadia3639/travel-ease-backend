@@ -71,7 +71,7 @@ public class Services {
         public void delete(UUID id){ repo.deleteById(id); }
         public List<com.travel_ease.travel_ease.entity.Traveler> byNationality(String n){ return repo.findByNationalityIgnoreCaseOrderByLastNameAsc(n); }
         public List<com.travel_ease.travel_ease.entity.Traveler> ofAgent(UUID id){ return repo.findByTravelAgentId(id); }
-        public boolean agentExists(UUID id){ return !taRepo.existsById(id); }
+        public boolean agentExists(UUID id){ return taRepo.existsById(id); }
     }
     @Service public static class TripPlan {
         @Autowired TripPlanRepository repo;
@@ -97,6 +97,7 @@ public class Services {
         public List<com.travel_ease.travel_ease.entity.TripPlan> byStatus(com.travel_ease.travel_ease.entity.TripStatus s){ return repo.findByStatusOrderByDepartureDateAsc(s); }
         public List<com.travel_ease.travel_ease.entity.TripPlan> between(LocalDate s, LocalDate e){ return repo.findByDepartureDateBetweenOrderByDepartureDateAsc(s,e); }
         public List<Object[]> stats(){ return repo.countByStatus(); }
+        @org.springframework.transaction.annotation.Transactional
         public int cancelDay(UUID agentId, LocalDate date){ return repo.cancelDay(agentId, date); }
         public org.springframework.data.domain.Page<com.travel_ease.travel_ease.entity.TripPlan> findPage(org.springframework.data.domain.Pageable p){ return repo.findAll(p); }
         public com.travel_ease.travel_ease.entity.TripPlan changeStatus(UUID id, com.travel_ease.travel_ease.entity.TripStatus newStatus){

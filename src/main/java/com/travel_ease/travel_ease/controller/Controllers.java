@@ -105,7 +105,7 @@ class TravelerController {
     }
     @GetMapping("/by-nationality") public List<Traveler> byNat(@RequestParam String nationality){ return svc.byNationality(nationality); }
     @GetMapping("/of-travel-agent/{travelAgentId}") public ResponseEntity<?> ofAgent(@PathVariable UUID travelAgentId){
-        // need existence check
+        if(!svc.agentExists(travelAgentId)) return ResponseEntity.status(404).body("The travel agent with that id does not exist");
         return ResponseEntity.ok(svc.ofAgent(travelAgentId));
     }
 }
@@ -143,8 +143,9 @@ class TripPlanController {
     }
     @PatchMapping("/{id}/status") public ResponseEntity<?> status(@PathVariable UUID id, @RequestParam TripStatus status){
         if(svc.findById(id).isEmpty()) return ResponseEntity.status(404).body("The trip plan with that id does not exist");
+        TripStatus current = svc.findById(id).get().getStatus();
         TripPlan tp = svc.changeStatus(id, status);
-        if(tp==null) return ResponseEntity.status(400).body("Cannot change status from "+svc.findById(id).get().getStatus()+" to "+status);
+        if(tp==null) return ResponseEntity.status(400).body("Cannot change status from "+current+" to "+status);
         return ResponseEntity.ok("Trip plan status updated successfully");
     }
     @GetMapping("/stats/by-status") public List<Object[]> stats(){ return svc.stats(); }
