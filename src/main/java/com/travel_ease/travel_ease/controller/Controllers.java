@@ -3,7 +3,10 @@ package com.travel_ease.travel_ease.controller;
 import com.travel_ease.travel_ease.entity.*;
 import com.travel_ease.travel_ease.service.Services;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
@@ -14,7 +17,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/travel-interests")
 class TravelInterestController {
-    @Autowired Services.TravelInterest svc;
+    @Autowired Services.TravelInterestService svc;
     @PostMapping("/save") public ResponseEntity<?> save(@RequestBody TravelInterest t){ svc.save(t); return ResponseEntity.status(201).body("Travel interest saved successfully"); }
     @GetMapping("/all") public List<TravelInterest> all(){ return svc.findAll(); }
     @GetMapping("/{id}") public ResponseEntity<?> get(@PathVariable UUID id){
@@ -25,8 +28,9 @@ class TravelInterestController {
         return ResponseEntity.ok(svc.update(id,t));
     }
     @DeleteMapping("/delete/{id}") public ResponseEntity<?> delete(@PathVariable UUID id){
-        if(svc.findById(id).isEmpty()) return ResponseEntity.status(404).body("The travel interest with that id does not exist");
-        svc.delete(id); return ResponseEntity.ok("Travel interest deleted successfully");
+        String r = svc.delete(id);
+        if(r.equals("NF")) return ResponseEntity.status(404).body("The travel interest with that id does not exist");
+        return ResponseEntity.ok("Travel interest deleted successfully");
     }
     @GetMapping("/unused") public List<TravelInterest> unused(){ return svc.findUnused(); }
 }
@@ -34,15 +38,21 @@ class TravelInterestController {
 @RestController
 @RequestMapping("/api/agency-branches")
 class AgencyBranchController {
-    @Autowired Services.AgencyBranch svc;
-    @PostMapping("/save") public ResponseEntity<?> save(@RequestBody AgencyBranch a){ svc.save(a); return ResponseEntity.status(201).body("Agency branch saved successfully"); }
+    @Autowired Services.AgencyBranchService svc;
+    @PostMapping("/save") public ResponseEntity<?> save(@RequestBody AgencyBranch a){
+        String r = svc.save(a);
+        if(r.equals("DUP")) return ResponseEntity.status(409).body("Branch number " + a.getBranchNumber() + " already exists");
+        return ResponseEntity.status(201).body("Agency branch saved successfully");
+    }
     @GetMapping("/all") public List<AgencyBranch> all(){ return svc.findAll(); }
     @GetMapping("/{id}") public ResponseEntity<?> get(@PathVariable UUID id){
         return svc.findById(id).map(x->ResponseEntity.ok((Object)x)).orElse(ResponseEntity.status(404).body("The agency branch with that id does not exist"));
     }
     @PutMapping("/update/{id}") public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody AgencyBranch a){
         if(svc.findById(id).isEmpty()) return ResponseEntity.status(404).body("The agency branch with that id does not exist");
-        return ResponseEntity.ok(svc.update(id,a));
+        String r = svc.update(id, a);
+        if(r.equals("DUP")) return ResponseEntity.status(409).body("Branch number " + a.getBranchNumber() + " already exists");
+        return ResponseEntity.ok("Agency branch saved successfully");
     }
     @DeleteMapping("/delete/{id}") public ResponseEntity<?> delete(@PathVariable UUID id){
         if(svc.findById(id).isEmpty()) return ResponseEntity.status(404).body("The agency branch with that id does not exist");
@@ -54,8 +64,7 @@ class AgencyBranchController {
 @RestController
 @RequestMapping("/api/travel-agents")
 class TravelAgentController {
-    @Autowired Services.TravelAgent svc;
-    @Autowired Services.TravelInterest tiSvc;
+    @Autowired Services.TravelAgentService svc;
     @PostMapping("/save") public ResponseEntity<?> save(@RequestBody TravelAgent t){ svc.save(t); return ResponseEntity.status(201).body("Travel agent saved successfully"); }
     @GetMapping("/all") public List<TravelAgent> all(){ return svc.findAll(); }
     @GetMapping("/{id}") public ResponseEntity<?> get(@PathVariable UUID id){
@@ -89,7 +98,7 @@ class TravelAgentController {
 @RestController
 @RequestMapping("/api/travelers")
 class TravelerController {
-    @Autowired Services.Traveler svc;
+    @Autowired Services.TravelerService svc;
     @PostMapping("/save") public ResponseEntity<?> save(@RequestBody Traveler t){ svc.save(t); return ResponseEntity.status(201).body("Traveler saved successfully"); }
     @GetMapping("/all") public List<Traveler> all(){ return svc.findAll(); }
     @GetMapping("/{id}") public ResponseEntity<?> get(@PathVariable UUID id){
@@ -113,7 +122,7 @@ class TravelerController {
 @RestController
 @RequestMapping("/api/trip-plans")
 class TripPlanController {
-    @Autowired Services.TripPlan svc;
+    @Autowired Services.TripPlanService svc;
     @PostMapping("/save") public ResponseEntity<?> save(@RequestBody TripPlan t){
         String[] err = new String[1];
         TripPlan res = svc.save(t, err);
@@ -141,6 +150,17 @@ class TripPlanController {
     @GetMapping("/between") public List<TripPlan> between(@RequestParam String start, @RequestParam String end){
         return svc.between(LocalDate.parse(start), LocalDate.parse(end));
     }
+    @GetMapping("/page") public Page<TripPlan> page(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "departureDate,desc") String sort){
+        String[] sortParts = sort.split(",", 2);
+        Sort.Direction direction = sortParts.length > 1
+                ? Sort.Direction.fromString(sortParts[1])
+                : Sort.Direction.ASC;
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortParts[0]));
+        return svc.findPage(pageable);
+    }
     @PatchMapping("/{id}/status") public ResponseEntity<?> status(@PathVariable UUID id, @RequestParam TripStatus status){
         if(svc.findById(id).isEmpty()) return ResponseEntity.status(404).body("The trip plan with that id does not exist");
         TripStatus current = svc.findById(id).get().getStatus();
@@ -158,7 +178,7 @@ class TripPlanController {
 @RestController
 @RequestMapping("/api/trip-expenses")
 class TripExpenseController {
-    @Autowired Services.TripExpense svc;
+    @Autowired Services.TripExpenseService svc;
     @PostMapping("/save") public ResponseEntity<?> save(@RequestParam UUID tripPlanId, @RequestBody TripExpense te){
         String[] err = new String[1];
         TripExpense res = svc.save(te, tripPlanId, err);
@@ -182,7 +202,7 @@ class TripExpenseController {
 @RestController
 @RequestMapping("/api/dashboard")
 class DashboardController {
-    @Autowired Services.Dashboard svc;
+    @Autowired Services.DashboardService svc;
     @GetMapping("/summary") public Map<String,Long> summary(){ return svc.summary(); }
 }
 

@@ -6,28 +6,35 @@
 |--------------|-------------------------|
 | Name         | Uwamahoro Rwema Chadia  |
 | Student ID   | 26752                   |
-| Project Name | TravelEase Backend      |
+| Project Name | TravelEase     |
 
 ## What this project is
 
 A REST API for a travel agency management system built with Spring Boot. It handles travel interests, agency branches, travel agents, travelers, trip plans, trip expenses, and a dashboard summary.
 
-## Tech used
+TravelEase helps travelers plan personilezed trips in Rwanda. A  traveler opens a trip plan prepared by travel agent who works in one agency branch and specialises in travel interests such as adventure or culture. A trip plan moves from DRAFTED to FINALIZED and ends TRAVELLED or ABANDONED. After the trip is travelled, the traveler logs trip expenses. 
 
-- Java 23
-- Spring Boot 4.1.1
-- Spring Data JPA
-- PostgreSQL 16
+Backend Repository
+https://github.com/Chadia3639/travel-ease-backend
+<!-- If your backend name is different, replace this link with your real backend link ->
 
-## How to run it
+Technologies used
 
-### 1. Create the database
+Technologies
+- React + Vite
+- React Router
+- Axios
+- Spring Boot (backend)
+- PostgreSQL (database)
 
-Make sure PostgreSQL is running on your machine, then create the database:
 
-```sql
+
+1. Create the database
+
+i made sure PostgreSQL is running on my machine, then create the database:
+
+sql
 CREATE DATABASE travel_ease_db;
-```
 
 The app uses these connection settings:
 
@@ -36,16 +43,14 @@ The app uses these connection settings:
 - Username: postgres
 - Password: 1234
 
-If your password is different, change it in `src/main/resources/application.properties`.
 
-Hibernate will create all the tables automatically when the app starts.
+
+Hibernate will created all the tables automatically when the app starts.
 
 ### 2. Start the app
 
 On Windows:
-```bash
 mvnw.cmd spring-boot:run
-```
 
 On Mac/Linux:
 ```bash
@@ -73,3 +78,4 @@ To run again from scratch: drop and recreate `travel_ease_db`, then restart the 
 | Trip Plans       | `/api/trip-plans`          |
 | Trip Expenses    | `/api/trip-expenses`       |
 | Dashboard        | `/api/dashboard`           |
+| Trip Plan Page   | `/api/trip-plans/page?page=0&size=5&sort=departureDate,desc` |
