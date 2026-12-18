@@ -16,7 +16,7 @@ import java.util.UUID;
 
 @Service
 public class Services {
-    @Service public static class TravelInterest {
+    @Service public static class TravelInterestService {
         @Autowired TravelInterestRepository repo;
         public TravelInterest save(TravelInterest t){ return repo.save(t); }
         public List<TravelInterest> findAll(){ return repo.findAll(); }
@@ -25,7 +25,7 @@ public class Services {
         public void delete(UUID id){ repo.deleteById(id); }
         public List<TravelInterest> findUnused(){ return repo.findUnused(); }
     }
-    @Service public static class AgencyBranch {
+    @Service public static class AgencyBranchService {
         @Autowired AgencyBranchRepository repo;
         public AgencyBranch save(AgencyBranch a){ return repo.save(a); }
         public List<AgencyBranch> findAll(){ return repo.findAll(); }
@@ -35,7 +35,7 @@ public class Services {
         public List<AgencyBranch> findFree(){ return repo.findFree(); }
         public Optional<AgencyBranch> findByBranchNumber(int n){ return repo.findByBranchNumber(n); }
     }
-    @Service public static class TravelAgent {
+    @Service public static class TravelAgentService {
         @Autowired TravelAgentRepository repo;
         @Autowired TravelInterestRepository tiRepo;
         @Autowired AgencyBranchRepository abRepo;
@@ -66,7 +66,7 @@ public class Services {
             return "OK";
         }
     }
-    @Service public static class Traveler {
+    @Service public static class TravelerService {
         @Autowired TravelerRepository repo;
         @Autowired TravelAgentRepository taRepo;
         public Traveler save(Traveler t){ return repo.save(t); }
@@ -78,7 +78,7 @@ public class Services {
         public List<Traveler> ofAgent(UUID id){ return repo.findByTravelAgentId(id); }
         public boolean agentExists(UUID id){ return taRepo.existsById(id); }
     }
-    @Service public static class TripPlan {
+    @Service public static class TripPlanService {
         @Autowired TripPlanRepository repo;
         @Autowired TripExpenseRepository teRepo;
         public TripPlan save(TripPlan t, String[] err){
@@ -115,7 +115,7 @@ public class Services {
             return repo.save(tp.get());
         }
     }
-    @Service public static class TripExpense {
+    @Service public static class TripExpenseService {
         @Autowired TripExpenseRepository repo;
         @Autowired TripPlanRepository tpRepo;
         public TripExpense save(TripExpense te, UUID tripPlanId, String[] err){
@@ -131,7 +131,7 @@ public class Services {
         public void delete(UUID id){ repo.deleteById(id); }
         public List<TripExpense> byTraveler(String passport){ return repo.findByTravelerPassport(passport); }
     }
-    @Service public static class Dashboard {
+    @Service public static class DashboardService {
         @Autowired TravelerRepository trRepo;
         @Autowired TravelAgentRepository taRepo;
         @Autowired AgencyBranchRepository abRepo;

@@ -73,3 +73,4 @@ To run again from scratch: drop and recreate `travel_ease_db`, then restart the 
 | Trip Plans       | `/api/trip-plans`          |
 | Trip Expenses    | `/api/trip-expenses`       |
 | Dashboard        | `/api/dashboard`           |
+| Trip Plan Page   | `/api/trip-plans/page?page=0&size=5&sort=departureDate,desc` |
