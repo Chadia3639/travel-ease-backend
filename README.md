@@ -18,6 +18,9 @@ Backend Repository
 https://github.com/Chadia3639/travel-ease-backend
 <!-- If your backend name is different, replace this link with your real backend link -->
 
+Frontend Repository
+https://github.com/Chadia3639/travel-ease-frontend
+
 Technologies used
 
 Technologies
