@@ -16,7 +16,7 @@ TravelEase helps travelers plan personilezed trips in Rwanda. A  traveler opens 
 
 Backend Repository
 https://github.com/Chadia3639/travel-ease-backend
-<!-- If your backend name is different, replace this link with your real backend link ->
+<!-- If your backend name is different, replace this link with your real backend link -->
 
 Technologies used
 
